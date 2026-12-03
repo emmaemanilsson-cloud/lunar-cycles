@@ -3,7 +3,15 @@ const moonForm = document.querySelector("#moon-form");
 const moonDateInput = document.querySelector("#moon-date");
 
 async function fetchMoon(date) {
-  const url = "https://www.cyclecalcs.com/v2/moon";
+  console.log(date);
+
+  let url = "https://www.cyclecalcs.com/v2/moon";
+
+  if (date) {
+    url = `https://www.cyclecalcs.com/v2/moon?at=${date}`;
+  }
+
+  console.log(url);
 
   const response = await fetch(url);
 
@@ -44,12 +52,11 @@ moonForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const selectedDate = moonDateInput.value;
+  fetchMoon(selectedDate);
 
   console.log(selectedDate);
   console.log("Form submited");
 });
-
-
 
 // connect the choosen date to the right moon phase
 // day of cycle
