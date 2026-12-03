@@ -1,6 +1,11 @@
 //calling the form from html
 const moonForm = document.querySelector("#moon-form");
 const moonDateInput = document.querySelector("#moon-date");
+const today = new Date();
+const formattedToday = today.toLocaleDateString("sv-SE");
+moonDateInput.value = formattedToday;
+
+console.log(formattedToday);
 
 async function fetchMoon(date) {
   console.log(date);
@@ -51,12 +56,27 @@ fetchMoon();
 moonForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
+  //reads the value
   const selectedDate = moonDateInput.value;
   fetchMoon(selectedDate);
 
   console.log(selectedDate);
   console.log("Form submited");
 });
+
+const todayBtn = document.querySelector('#today-button');
+
+
+todayBtn.addEventListener("click", function () {
+    fetchMoon()
+    //reset the date
+    moonDateInput.value = formattedToday;
+    
+
+    console.log(todayBtn);
+    
+});
+
 
 // connect the choosen date to the right moon phase
 // day of cycle
