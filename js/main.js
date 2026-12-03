@@ -1,0 +1,56 @@
+//calling the form from html
+const moonForm = document.querySelector("#moon-form");
+const moonDateInput = document.querySelector("#moon-date");
+
+async function fetchMoon(date) {
+  const url = "https://www.cyclecalcs.com/v2/moon";
+
+  const response = await fetch(url);
+
+  const moonData = await response.json();
+
+  //moon-phase connecting html by id
+  const moonPhaseElement = document.querySelector("#moon-phase");
+  //moon-illumination connecting html by id
+  const moonIlluminationElement = document.querySelector("#moon-illumination");
+  //fetch distance to moon
+  const moonDistanceElement = document.querySelector("#moon-distance");
+  //fetch current moon-phase-image
+  const moonImageElement = document.querySelector("#moon-image");
+
+  //prints current phase name
+  moonPhaseElement.textContent = moonData.data.phase.name;
+  //print current illumination in percent
+  moonIlluminationElement.textContent = `Illumination: 
+   ${moonData.data.phase.illumination_percent}%`;
+  //print dictance to moon in km with space between for easier reading
+  moonDistanceElement.textContent = `Distance to moon: ${Math.round(moonData.data.distance_km).toLocaleString("sv-SE")} km`;
+  //show current moon-image
+  moonImageElement.src = `images/${moonData.data.phase.code}.webp`;
+  //canges the alt-text together with moon-pic
+  moonImageElement.alt = `The moon is in it's ${moonData.data.phase.name} phase`;
+
+  console.log(moonData);
+  console.log(moonData.data.phase.name);
+  console.log(moonData.data.phase.illumination_percent);
+  console.log(moonData.data.distance_km);
+  console.log(moonData.data.phase.code);
+}
+
+fetchMoon();
+
+//read the value that the user choose
+moonForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const selectedDate = moonDateInput.value;
+
+  console.log(selectedDate);
+  console.log("Form submited");
+});
+
+
+
+// connect the choosen date to the right moon phase
+// day of cycle
+// lunar age
