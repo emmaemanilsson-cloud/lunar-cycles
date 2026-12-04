@@ -22,6 +22,10 @@ async function fetchMoon(date) {
 
   const moonData = await response.json();
 
+  displayMoon(moonData);
+}
+
+function displayMoon(moonData) {
   //moon-phase connecting html by id
   const moonPhaseElement = document.querySelector("#moon-phase");
   //moon-illumination connecting html by id
@@ -35,7 +39,7 @@ async function fetchMoon(date) {
   moonPhaseElement.textContent = moonData.data.phase.name;
   //print current illumination in percent
   moonIlluminationElement.textContent = `Illumination: 
-   ${moonData.data.phase.illumination_percent}%`;
+      ${moonData.data.phase.illumination_percent}%`;
   //print dictance to moon in km with space between for easier reading
   moonDistanceElement.textContent = `Distance to moon: ${Math.round(moonData.data.distance_km).toLocaleString("sv-SE")} km`;
   //show current moon-image
@@ -64,19 +68,15 @@ moonForm.addEventListener("submit", function (event) {
   console.log("Form submited");
 });
 
-const todayBtn = document.querySelector('#today-button');
-
+const todayBtn = document.querySelector("#today-button");
 
 todayBtn.addEventListener("click", function () {
-    fetchMoon()
-    //reset the date
-    moonDateInput.value = formattedToday;
-    
+  fetchMoon();
+  //reset the date
+  moonDateInput.value = formattedToday;
 
-    console.log(todayBtn);
-    
+  console.log(todayBtn);
 });
-
 
 // connect the choosen date to the right moon phase
 // day of cycle
