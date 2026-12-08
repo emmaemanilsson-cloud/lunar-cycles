@@ -14,7 +14,7 @@
     --font-size-xl: 2rem;	        /*32px*/
     --font-size-xxl: 3rem;	        /*48px*/
 
-    --font-size-hero: clamp(2rem, 8vw, 6rem);
+    --font-size-hero: clamp(3.5rem, 8vw, 6rem);
 
 
     --font-weight-light: 300;

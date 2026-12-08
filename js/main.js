@@ -43,7 +43,7 @@ function displayMoon(moonData) {
   //print dictance to moon in km with space between for easier reading
   moonDistanceElement.textContent = `Distance to moon: ${Math.round(moonData.data.distance_km).toLocaleString("sv-SE")} km`;
   //show current moon-image
-  moonImageElement.src = `images/${moonData.data.phase.code}.webp`;
+  moonImageElement.src = `images/moons/${moonData.data.phase.code}.webp`;
   //canges the alt-text together with moon-pic
   moonImageElement.alt = `The moon is in it's ${moonData.data.phase.name} phase`;
 
