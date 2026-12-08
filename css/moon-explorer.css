@@ -1,0 +1,203 @@
+.moon-explorer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  background-color: var(--color-background-night);
+  color: var(--color-text-primary);
+  gap: var(--space-xxxl);
+  padding: var(--space-xxl) var(--space-md);
+}
+
+.moon-phases-left,
+.moon-phases-right {
+  display: none;
+}
+
+.moon-explorer-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: var(--space-xxl);
+}
+
+.moon-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  gap: var(--space-lg);
+  width: 100%;
+}
+
+#moon-phase {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-light);
+}
+
+#moon-image {
+  mix-blend-mode: screen;
+  width: 100%;
+  max-width: 500px;
+  filter: grayscale(100%);
+}
+
+.moon-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  text-align: center;
+  gap: var(--space-md);
+  width: 100%;
+}
+
+.moon-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.stat-value {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-light);
+}
+
+.moon-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  max-width: 550px;
+  gap: var(--space-md);
+}
+
+.moon-search-heading {
+  font-size: var(--font-size-xl);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-light);
+  font-style: italic;
+}
+
+.moon-search-description {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.date-form {
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+}
+
+#moon-date {
+  background-color: transparent;
+  color: var(--color-text-primary);
+  border: solid 1px var(--color-text-secondary);
+  padding: var(--space-xs);
+  border-radius: 0;
+  color-scheme: dark;
+}
+
+.explore-button {
+  background-color: var(--color-text-primary);
+  color: var(--color-background-night);
+  border-radius: 0;
+  padding: var(--space-xs);
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.explore-button:hover {
+  background-color: var(--color-background-night);
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+.today-button {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+  border: none;
+  font-size: var(--font-size-xs);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.today-button:hover {
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 1024px) {
+  .moon-explorer {
+    display: grid;
+    grid-template-columns: 1fr 4fr 1fr;
+    align-items: stretch;
+  }
+
+  .moon-phases-left,
+  .moon-phases-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+  }
+
+  .moon-phases-left img,
+  .moon-phases-right img {
+    width: 100%;
+    max-width: 100px;
+    mix-blend-mode: screen;
+    filter: grayscale(100%);
+    opacity: 0.8;
+  }
+
+  .moon-stats {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 650px;
+    padding-top: var(--space-md);
+  }
+
+  #moon-phase {
+    font-size: var(--font-size-xxl);
+  }
+
+  .form-group {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .moon-search-heading {
+    font-size: var(--font-size-xxl);
+  }
+
+  .form-group label, 
+  .today-button {
+    grid-column: 1 / -1;
+
+  }
+}
