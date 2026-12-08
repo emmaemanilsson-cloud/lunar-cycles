@@ -32,16 +32,21 @@ function displayMoon(moonData) {
   const moonIlluminationElement = document.querySelector("#moon-illumination");
   //fetch distance to moon
   const moonDistanceElement = document.querySelector("#moon-distance");
+  //fetch age
+  const moonAgeElement = document.querySelector("#lunar-age");
+  const moonDayOfCycle = document.querySelector("#day-of-cycle");
   //fetch current moon-phase-image
   const moonImageElement = document.querySelector("#moon-image");
 
   //prints current phase name
   moonPhaseElement.textContent = moonData.data.phase.name;
   //print current illumination in percent
-  moonIlluminationElement.textContent = `Illumination: 
-      ${moonData.data.phase.illumination_percent}%`;
+  moonIlluminationElement.textContent = `${moonData.data.phase.illumination_percent} %`;
   //print dictance to moon in km with space between for easier reading
-  moonDistanceElement.textContent = `Distance to moon: ${Math.round(moonData.data.distance_km).toLocaleString("sv-SE")} km`;
+  moonDistanceElement.textContent = `${Math.round(moonData.data.distance_km).toLocaleString("sv-SE")} km`;
+  //print moon age
+  moonAgeElement.textContent = `${moonData.data.phase.age_days} days`;
+  moonDayOfCycle.textContent = `Day ${moonData.data.phase.day_of_cycle}`;
   //show current moon-image
   moonImageElement.src = `images/moons/${moonData.data.phase.code}.webp`;
   //canges the alt-text together with moon-pic

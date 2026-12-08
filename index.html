@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/moon-explorer.css" />
     <script src="js/main.js" defer></script>
     <title>Lunar Cycles</title>
   </head>
@@ -23,30 +24,77 @@
         <p class="hero-eyebrow">In constant transition</p>
         <h1 class="hero-heading">Lunar Cycles</h1>
         <p class="hero-subtitle">Every night has a moon</p>
-        <a class="hero-cta" href="#moon-explorer">Explore the moon
-            <span aria-hidden="true">↓</span>
+        <a class="hero-cta" href="#moon-explorer"
+          >Explore the moon
+          <span aria-hidden="true">↓</span>
         </a>
-        
       </div>
       <img class="hero-image" src="images/misc/hero-moon.png" alt="" />
     </section>
 
-    <h2 id="moon-phase"></h2>
+    <section class="moon-explorer" id="moon-explorer">
 
-    <p id="moon-illumination"></p>
-
-    <p id="moon-distance"></p>
-
-    <img id="moon-image" alt="Current moonphase" />
-
-    <form id="moon-form" class="date-form">
-      <div class="form-group">
-        <label for="moon-date">Select a date</label>
-        <input type="date" id="moon-date" required />
-        <button type="submit">Explore</button>
-
-        <button type="button" id="today-button">Return to today</button>
+      <div class="moon-phases-left">
+        <img src="images/moons/new_moon.webp" alt="" />
+        <img src="images/moons/waxing_crescent.webp" alt="" />
+        <img src="images/moons/first_quarter.webp" alt="" />
+        <img src="images/moons/waxing_gibbous.webp" alt="" />
       </div>
-    </form>
+
+      <div class="moon-explorer-content">
+        <div class="moon-display">
+          <h2 id="moon-phase"></h2>
+          <img id="moon-image" alt="Current moonphase" />
+
+          <div class="moon-stats">
+            <div class="moon-stat">
+              <p class="stat-label">Illumination:</p>
+              <p class="stat-value" id="moon-illumination"></p>
+            </div>
+
+            <div class="moon-stat">
+              <p class="stat-label">Distance:</p>
+              <p class="stat-value" id="moon-distance"></p>
+            </div>
+
+            <div class="moon-stat">
+              <p class="stat-label">Lunar age:</p>
+              <p class="stat-value" id="lunar-age"></p>
+            </div>
+
+            <div class="moon-stat">
+              <p class="stat-label">Day of cycle:</p>
+              <p class="stat-value" id="day-of-cycle"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="moon-search">
+          <h2 class="moon-search-heading">Every night has a moon</h2>
+          <p class="moon-search-description">
+            Return to a memory, explore the future or discover the moon you were
+            born under
+          </p>
+
+          <form id="moon-form" class="date-form">
+            <div class="form-group">
+              <label for="moon-date">Select a date</label>
+              <input type="date" id="moon-date" required />
+              <button type="submit" class="explore-button">Explore</button>
+
+              <button type="button" id="today-button" class="today-button">
+                Return to today
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="moon-phases-right">
+        <img src="images/moons/full_moon.webp" alt="" />
+        <img src="images/moons/waning_gibbous.webp" alt="" />
+        <img src="images/moons/last_quarter.webp" alt="" />
+        <img src="images/moons/waning_crescent.webp" alt="" />
+      </div>
+    </section>
   </body>
 </html>
