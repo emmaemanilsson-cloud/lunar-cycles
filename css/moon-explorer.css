@@ -109,7 +109,7 @@
 #moon-date {
   background-color: transparent;
   color: var(--color-text-primary);
-  border: solid 1px var(--color-text-secondary);
+  border: solid 1px var(--color-text-primary);
   padding: var(--space-xs);
   border-radius: 0;
   color-scheme: dark;
@@ -189,6 +189,7 @@
   .form-group {
     display: grid;
     grid-template-columns: 2fr 1fr;
+    column-gap: 0;
   }
 
   .moon-search-heading {
