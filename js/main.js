@@ -30,12 +30,13 @@ function displayMoon(moonData) {
   const moonPhaseElement = document.querySelector("#moon-phase");
   //moon-illumination connecting html by id
   const moonIlluminationElement = document.querySelector("#moon-illumination");
-  //fetch distance to moon
+  //distance to moon
   const moonDistanceElement = document.querySelector("#moon-distance");
-  //fetch age
+  //age of moon
   const moonAgeElement = document.querySelector("#lunar-age");
+  //day of cycle
   const moonDayOfCycle = document.querySelector("#day-of-cycle");
-  //fetch current moon-phase-image
+  //current moon-phase-image
   const moonImageElement = document.querySelector("#moon-image");
 
   //prints current phase name
@@ -46,8 +47,9 @@ function displayMoon(moonData) {
   moonDistanceElement.textContent = `${Math.round(moonData.data.distance_km).toLocaleString("sv-SE")} km`;
   //print moon age
   moonAgeElement.textContent = `${moonData.data.phase.age_days} days`;
+  //show day of the cycle
   moonDayOfCycle.textContent = `Day ${moonData.data.phase.day_of_cycle}`;
-  //show current moon-image
+  //show current moon-image from folder
   moonImageElement.src = `images/moons/${moonData.data.phase.code}.webp`;
   //canges the alt-text together with moon-pic
   moonImageElement.alt = `The moon is in it's ${moonData.data.phase.name} phase`;
@@ -85,7 +87,7 @@ todayBtn.addEventListener("click", function () {
 
   console.log(todayBtn);
 });
-
+// pause/play button to moon video
 const videoToggle = document.querySelector("#video-toggle");
 
 videoToggle.addEventListener("click", function () {
@@ -97,7 +99,3 @@ videoToggle.addEventListener("click", function () {
     videoToggle.textContent = "Play";
   }
 });
-
-// connect the choosen date to the right moon phase
-// day of cycle
-// lunar age

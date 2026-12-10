@@ -6,7 +6,7 @@
   background-color: var(--color-background-night);
   color: var(--color-text-primary);
   gap: var(--space-xxxl);
-  padding: var(--space-xxl) var(--space-md);
+  padding: var(--space-xxl) var(--space-md) var(--space-xxxl) var(--space-md);
 }
 
 .moon-phases-left,
