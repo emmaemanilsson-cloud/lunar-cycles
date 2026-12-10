@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="css/variables.css" />
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/hero.css" />
+    <link rel="stylesheet" href="css/lunar-editorial.css" />
     <link rel="stylesheet" href="css/moon-explorer.css" />
     <script src="js/main.js" defer></script>
     <title>Lunar Cycles</title>
@@ -32,6 +33,69 @@
       </div>
       <img class="hero-image" src="images/misc/hero-moon.png" alt="" />
     </section>
+
+    <!--MOON EDITORIAL-->
+    <section class="lunar-editorial">
+      <div class="editorial-text editorial-text--first">
+        <h2>An endless cycle</h2>
+        <p class="editorial-intro">
+          The Moon is never quite the same. Night after night, its illuminated
+          surface shifts, following a rhythm that has existed long before us.
+        </p>
+        <p class="editorial-body">
+          Over approximately 29.5 days, the Moon moves through eight distinct
+          phases. From the darkness of the new moon to the brilliance of the
+          full moon, each phase marks a moment in a continuous cycle of change
+          and renewal.
+        </p>
+        <div class="editorial-stats">
+          <div class="editorial-stat">
+            <p class="editorial-stat-value">29.53</p>
+            <p class="editorial-stat-label">Days in a lunar cycle</p>
+          </div>
+
+          <div class="editorial-stat">
+            <p class="editorial-stat-value">08</p>
+            <p class="editorial-stat-label">Lunar phases</p>
+          </div>
+        </div>
+      </div>
+
+      <img
+        class="editorial-image editorial-image--first"
+        src="images/misc/moon-surface.avif"
+        alt="Close-up of the lunar surface"
+      />
+
+      <div class="editorial-text editorial-text--second">
+        <h2>A matter of perspective</h2>
+        <p class="editorial-intro">
+          The Moon itself does not change shape. What changes is our
+          perspective.
+        </p>
+        <p class="editorial-body">
+          As the Moon orbits Earth, sunlight illuminates different portions of
+          its surface as seen from our planet. What we perceive as a changing
+          Moon is the result of a constant interplay between light, shadow and
+          movement.
+        </p>
+        <p class="editorial-reflection">
+          Always the same Moon, never quite the same view.
+        </p>
+      </div>
+      <div class="editorial-video">
+            <video class="moon-video" 
+                   autoplay 
+                   muted 
+                   loop 
+                   playsinline
+                   >
+                <source src="video/moon-video.mp4" type="video/mp4">
+            </video>
+            <button type="button" id="video-toggle" class="video-button">Pause</button>
+      </div>
+    </section>
+
     <!--MOON EXPLORER-->
     <section class="moon-explorer" id="moon-explorer">
       <div class="moon-phases-left">
