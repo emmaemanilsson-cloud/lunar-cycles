@@ -152,6 +152,13 @@
   color: var(--color-text-primary);
 }
 
+.error-message {
+    text-align: center;
+    color: var(--error-message);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+}
+
 @media (min-width: 1024px) {
   .moon-explorer {
     display: grid;
@@ -197,7 +204,8 @@
   }
 
   .form-group label, 
-  .today-button {
+  .today-button,
+  .error-message {
     grid-column: 1 / -1;
 
   }

@@ -4,6 +4,7 @@ const moonDateInput = document.querySelector("#moon-date");
 const today = new Date();
 const formattedToday = today.toLocaleDateString("sv-SE");
 moonDateInput.value = formattedToday;
+const errorMessage = document.querySelector("#moon-error");
 
 console.log(formattedToday);
 
@@ -18,11 +19,18 @@ async function fetchMoon(date) {
 
   console.log(url);
 
-  const response = await fetch(url);
-
-  const moonData = await response.json();
-
-  displayMoon(moonData);
+  errorMessage.textContent = "";
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch moon data`);
+    }
+    const moonData = await response.json();
+    displayMoon(moonData);
+  } catch (error) {
+    errorMessage.textContent = "Unable to load moon data. Please try again";
+      console.error(error);
+  }
 }
 
 function displayMoon(moonData) {
