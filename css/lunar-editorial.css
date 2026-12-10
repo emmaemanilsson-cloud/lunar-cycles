@@ -1,0 +1,142 @@
+.lunar-editorial {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+    padding: var(--space-xxl) var(--space-md);
+}
+
+.editorial-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.editorial-text h2 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-primary);
+}
+
+.editorial-intro {
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    line-height: 1.6;
+}
+
+.editorial-body {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+}
+
+.editorial-reflection {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-primary);
+    font-style: italic;
+}
+
+.editorial-stats {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    padding: var(--space-md) 0;
+    border-top: 1px solid var(--color-text-secondary);
+    border-bottom: 1px solid var(--color-text-secondary);
+}
+
+.editorial-stat-value {
+    font-family: var(--font-serif);
+    font-size: var(--font-size-xxl);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text-primary);
+}
+
+.editorial-stat-label {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.editorial-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    filter: grayscale(50%);
+}
+
+.moon-video {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    aspect-ratio: 16/9;
+
+    mix-blend-mode: screen;
+}
+
+.editorial-video {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.video-button {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-xs);
+    border: none;
+    padding: var(--space-xs);
+    
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.video-button:hover {
+    color: var(--color-text-primary);
+}
+
+@media (min-width: 1024px) {
+
+    .lunar-editorial {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        align-items: center;
+        column-gap: var(--space-md);
+        row-gap: 128px;
+        padding-inline: 0;
+        padding-bottom: 160px;
+    }
+
+    
+    .editorial-text--first {
+        grid-row: 1;
+        grid-column: 1 / 6;
+        padding-left: var(--space-xxl);
+        padding-right: var(--space-lg);
+    }
+    
+    .editorial-image--first {
+        grid-row: 1;
+        grid-column: 6 / 13;
+        aspect-ratio: 16 / 10;
+        
+    }
+
+    .editorial-video {
+        grid-row: 2;
+        grid-column: 1 / 8;
+    }
+
+    .editorial-text--second {
+        grid-row: 2;
+        grid-column: 8 / 13;
+        padding-right: var(--space-xxl);
+        
+    }
+}

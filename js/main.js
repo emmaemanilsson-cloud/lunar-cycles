@@ -72,6 +72,9 @@ moonForm.addEventListener("submit", function (event) {
   console.log(selectedDate);
   console.log("Form submited");
 });
+//slow down moon-video
+const moonVideo = document.querySelector(".moon-video");
+moonVideo.playbackRate = 0.3;
 
 const todayBtn = document.querySelector("#today-button");
 
@@ -81,6 +84,18 @@ todayBtn.addEventListener("click", function () {
   moonDateInput.value = formattedToday;
 
   console.log(todayBtn);
+});
+
+const videoToggle = document.querySelector("#video-toggle");
+
+videoToggle.addEventListener("click", function () {
+  if (moonVideo.paused === true) {
+    moonVideo.play();
+    videoToggle.textContent = "Pause";
+  } else {
+    moonVideo.pause();
+    videoToggle.textContent = "Play";
+  }
 });
 
 // connect the choosen date to the right moon phase
