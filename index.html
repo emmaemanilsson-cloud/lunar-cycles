@@ -20,7 +20,7 @@
     <script src="js/main.js" defer></script>
     <title>Lunar Cycles</title>
   </head>
-  
+
   <body>
     <!--HERO-->
     <section class="hero-section">
@@ -37,134 +37,138 @@
     </section>
 
     <!--MOON EDITORIAL-->
-    <section class="lunar-editorial">
-      <div class="editorial-text editorial-text--first">
-        <h2>An endless cycle</h2>
-        <p class="editorial-intro">
-          The Moon is never quite the same. Night after night, its illuminated
-          surface shifts, following a rhythm that has existed long before us.
-        </p>
-        <p class="editorial-body">
-          Over approximately 29.5 days, the Moon moves through eight distinct
-          phases. From the darkness of the new moon to the brilliance of the
-          full moon, each phase marks a moment in a continuous cycle of change
-          and renewal.
-        </p>
-        <div class="editorial-stats">
-          <div class="editorial-stat">
-            <p class="editorial-stat-value">29.53</p>
-            <p class="editorial-stat-label">Days in a lunar cycle</p>
-          </div>
-
-          <div class="editorial-stat">
-            <p class="editorial-stat-value">08</p>
-            <p class="editorial-stat-label">Lunar phases</p>
-          </div>
-        </div>
-      </div>
-
-      <img
-        class="editorial-image editorial-image--first"
-        src="images/misc/moon-surface.avif"
-        alt="Close-up of the lunar surface"
-      />
-
-      <div class="editorial-text editorial-text--second">
-        <h2>A matter of perspective</h2>
-        <p class="editorial-intro">
-          The Moon itself does not change shape. What changes is our
-          perspective.
-        </p>
-        <p class="editorial-body">
-          As the Moon orbits Earth, sunlight illuminates different portions of
-          its surface as seen from our planet. What we perceive as a changing
-          Moon is the result of a constant interplay between light, shadow and
-          movement.
-        </p>
-        <p class="editorial-reflection">
-          Always the same Moon, never quite the same view.
-        </p>
-      </div>
-      <div class="editorial-video">
-        <video class="moon-video" autoplay muted loop playsinline>
-          <source src="video/moon-video.mp4" type="video/mp4" />
-        </video>
-        <button type="button" id="video-toggle" class="video-button">
-          Pause
-        </button>
-      </div>
-    </section>
-
-    <!--MOON EXPLORER-->
-    <section class="moon-explorer" id="moon-explorer">
-      <div class="moon-phases-left">
-        <img src="images/moons/new_moon.webp" alt="" />
-        <img src="images/moons/waxing_crescent.webp" alt="" />
-        <img src="images/moons/first_quarter.webp" alt="" />
-        <img src="images/moons/waxing_gibbous.webp" alt="" />
-      </div>
-
-      <div class="moon-explorer-content">
-        <div class="moon-display">
-          <h2 id="moon-phase"></h2>
-          <img id="moon-image" alt="Current moonphase" />
-
-          <div class="moon-stats">
-            <div class="moon-stat">
-              <p class="stat-label">Illumination</p>
-              <p class="stat-value" id="moon-illumination"></p>
-            </div>
-
-            <div class="moon-stat">
-              <p class="stat-label">Distance</p>
-              <p class="stat-value" id="moon-distance"></p>
-            </div>
-
-            <div class="moon-stat">
-              <p class="stat-label">Lunar age</p>
-              <p class="stat-value" id="lunar-age"></p>
-            </div>
-
-            <div class="moon-stat">
-              <p class="stat-label">Day of cycle</p>
-              <p class="stat-value" id="day-of-cycle"></p>
-            </div>
-          </div>
-        </div>
-
-        <div class="moon-search">
-          <h2 class="moon-search-heading">Discover your moon</h2>
-          <p class="moon-search-description">
-            Return to a memory, explore the future or discover the moon you were
-            born under
+    <main>
+      <section class="lunar-editorial">
+        <div class="editorial-text editorial-text--first">
+          <h2>An endless cycle</h2>
+          <p class="editorial-intro">
+            The Moon is never quite the same. Night after night, its illuminated
+            surface shifts, following a rhythm that has existed long before us.
           </p>
-
-          <form id="moon-form" class="date-form">
-            <div class="form-group">
-              <label for="moon-date">Select a date</label>
-              <input type="date" id="moon-date" required />
-              <button type="submit" class="explore-button">Explore</button>
-
-              <button type="button" id="today-button" class="today-button">
-                Return to today
-              </button>
+          <p class="editorial-body">
+            Over approximately 29.5 days, the Moon moves through eight distinct
+            phases. From the darkness of the new moon to the brilliance of the
+            full moon, each phase marks a moment in a continuous cycle of change
+            and renewal.
+          </p>
+          <div class="editorial-stats">
+            <div class="editorial-stat">
+              <p class="editorial-stat-value">29.53</p>
+              <p class="editorial-stat-label">Average days in a lunar cycle</p>
             </div>
-          </form>
+
+            <div class="editorial-stat">
+              <p class="editorial-stat-value">08</p>
+              <p class="editorial-stat-label">Lunar phases</p>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="moon-phases-right">
-        <img src="images/moons/full_moon.webp" alt="" />
-        <img src="images/moons/waning_gibbous.webp" alt="" />
-        <img src="images/moons/last_quarter.webp" alt="" />
-        <img src="images/moons/waning_crescent.webp" alt="" />
-      </div>
-    </section>
+
+        <img
+          class="editorial-image editorial-image--first"
+          src="images/misc/moon-surface.avif"
+          alt="Close-up of the lunar surface"
+        />
+
+        <div class="editorial-text editorial-text--second">
+          <h2>A matter of perspective</h2>
+          <p class="editorial-intro">
+            The Moon itself does not change shape. What changes is our
+            perspective.
+          </p>
+          <p class="editorial-body">
+            As the Moon orbits Earth, we see different portions of its sunlit
+            half. What we perceive as a changing Moon is the result of a
+            constant interplay between light, shadow and movement.
+          </p>
+          <p class="editorial-reflection">
+            Always the same Moon, never quite the same view.
+          </p>
+        </div>
+        <div class="editorial-video">
+          <video class="moon-video" autoplay muted loop playsinline>
+            <source src="video/moon-video.mp4" type="video/mp4" />
+          </video>
+          <button type="button" id="video-toggle" class="video-button">
+            Pause
+          </button>
+        </div>
+      </section>
+
+      <!--MOON EXPLORER-->
+      <section class="moon-explorer" id="moon-explorer">
+        <div class="moon-phases-left">
+          <img src="images/moons/new_moon.webp" alt="" />
+          <img src="images/moons/waxing_crescent.webp" alt="" />
+          <img src="images/moons/first_quarter.webp" alt="" />
+          <img src="images/moons/waxing_gibbous.webp" alt="" />
+        </div>
+
+        <div class="moon-explorer-content">
+          <div class="moon-display">
+            <h2 id="moon-phase" class="is-error"></h2>
+            <img id="moon-image" 
+                 alt="The Moon partially hidden behind dark clouds"
+                 src="images/misc/moon-placeholder.webp" />
+
+            <div class="moon-stats">
+              <div class="moon-stat">
+                <p class="stat-label">Illumination</p>
+                <p class="stat-value" id="moon-illumination"></p>
+              </div>
+
+              <div class="moon-stat">
+                <p class="stat-label">Distance</p>
+                <p class="stat-value" id="moon-distance"></p>
+              </div>
+
+              <div class="moon-stat">
+                <p class="stat-label">Lunar age</p>
+                <p class="stat-value" id="lunar-age"></p>
+              </div>
+
+              <div class="moon-stat">
+                <p class="stat-label">Day of cycle</p>
+                <p class="stat-value" id="day-of-cycle"></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="moon-search">
+            <h2 class="moon-search-heading">Discover your moon</h2>
+            <p class="moon-search-description">
+              Return to a memory, explore the future or discover the moon you
+              were born under
+            </p>
+
+            <form id="moon-form" class="date-form">
+              <div class="form-group">
+                <label for="moon-date">Select a date</label>
+                <input type="date" id="moon-date" required />
+                <button type="submit" class="explore-button">Explore</button>
+
+                <button type="button" id="today-button" class="today-button">
+                  Return to today
+                </button>
+                <p class="error-message" id="moon-error" role="alert"></p>
+              </div>
+            </form>
+          </div>
+        </div>
+        <div class="moon-phases-right">
+          <img src="images/moons/full_moon.webp" alt="" />
+          <img src="images/moons/waning_gibbous.webp" alt="" />
+          <img src="images/moons/last_quarter.webp" alt="" />
+          <img src="images/moons/waning_crescent.webp" alt="" />
+        </div>
+      </section>
+    </main>
 
     <!--FOOTER-->
     <footer>
       <div class="footer-section">
-        <p class="footer-heading">Lunar cycles</p>
-        <p class="footer-credits">NASA &middot; Cyclecalcs</p>
+        <p class="footer-heading">Lunar Cycles</p>
+        <p class="footer-credits">NASA &middot; CycleCalcs</p>
       </div>
     </footer>
   </body>

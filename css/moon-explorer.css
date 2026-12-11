@@ -152,6 +152,22 @@
   color: var(--color-text-primary);
 }
 
+.error-message {
+  text-align: center;
+  color: var(--error-message);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+#moon-phase.is-error {
+  font-style: italic;
+  padding-bottom: var(--space-sm);
+}
+
+#moon-image.is-error {
+  mask-image: radial-gradient(ellipse closest-side, black 40%, transparent 80%);
+}
+
 @media (min-width: 1024px) {
   .moon-explorer {
     display: grid;
@@ -196,9 +212,9 @@
     font-size: var(--font-size-xxl);
   }
 
-  .form-group label, 
-  .today-button {
+  .form-group label,
+  .today-button,
+  .error-message {
     grid-column: 1 / -1;
-
   }
 }
