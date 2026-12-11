@@ -5,6 +5,18 @@ const today = new Date();
 const formattedToday = today.toLocaleDateString("sv-SE");
 moonDateInput.value = formattedToday;
 const errorMessage = document.querySelector("#moon-error");
+//current moon-phase-image
+const moonImageElement = document.querySelector("#moon-image");
+//moon-phase connecting html by id
+const moonPhaseElement = document.querySelector("#moon-phase");
+//moon-illumination connecting html by id
+const moonIlluminationElement = document.querySelector("#moon-illumination");
+//distance to moon
+const moonDistanceElement = document.querySelector("#moon-distance");
+//age of moon
+const moonAgeElement = document.querySelector("#lunar-age");
+//day of cycle
+const moonDayOfCycle = document.querySelector("#day-of-cycle");
 
 console.log(formattedToday);
 
@@ -28,25 +40,21 @@ async function fetchMoon(date) {
     const moonData = await response.json();
     displayMoon(moonData);
   } catch (error) {
+    moonImageElement.src = `images/misc/moon-placeholder.webp`;
+    moonImageElement.alt = `The Moon partially hidden behind dark clouds`;
+    moonPhaseElement.textContent = "Whoops! The Moon got lost in the clouds";
+    moonPhaseElement.classList.add("is-error");
+    moonImageElement.classList.add("is-error");
+    moonIlluminationElement.textContent = "-";
+    moonDistanceElement.textContent = "-";
+    moonAgeElement.textContent = "-";
+    moonDayOfCycle.textContent = "-";
     errorMessage.textContent = "Unable to load moon data. Please try again";
-      console.error(error);
+    console.error(error);
   }
 }
 
 function displayMoon(moonData) {
-  //moon-phase connecting html by id
-  const moonPhaseElement = document.querySelector("#moon-phase");
-  //moon-illumination connecting html by id
-  const moonIlluminationElement = document.querySelector("#moon-illumination");
-  //distance to moon
-  const moonDistanceElement = document.querySelector("#moon-distance");
-  //age of moon
-  const moonAgeElement = document.querySelector("#lunar-age");
-  //day of cycle
-  const moonDayOfCycle = document.querySelector("#day-of-cycle");
-  //current moon-phase-image
-  const moonImageElement = document.querySelector("#moon-image");
-
   //prints current phase name
   moonPhaseElement.textContent = moonData.data.phase.name;
   //print current illumination in percent
@@ -61,6 +69,8 @@ function displayMoon(moonData) {
   moonImageElement.src = `images/moons/${moonData.data.phase.code}.webp`;
   //canges the alt-text together with moon-pic
   moonImageElement.alt = `The moon is in it's ${moonData.data.phase.name} phase`;
+  moonPhaseElement.classList.remove("is-error");
+  moonImageElement.classList.remove("is-error");
 
   console.log(moonData);
   console.log(moonData.data.phase.name);

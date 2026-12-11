@@ -153,10 +153,19 @@
 }
 
 .error-message {
-    text-align: center;
-    color: var(--error-message);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-regular);
+  text-align: center;
+  color: var(--error-message);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+#moon-phase.is-error {
+  font-style: italic;
+  padding-bottom: var(--space-sm);
+}
+
+#moon-image.is-error {
+  mask-image: radial-gradient(ellipse closest-side, black 40%, transparent 80%);
 }
 
 @media (min-width: 1024px) {
@@ -203,10 +212,9 @@
     font-size: var(--font-size-xxl);
   }
 
-  .form-group label, 
+  .form-group label,
   .today-button,
   .error-message {
     grid-column: 1 / -1;
-
   }
 }
