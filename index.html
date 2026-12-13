@@ -12,7 +12,7 @@
     />
 
     <link rel="stylesheet" href="css/variables.css" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/hero.css" />
     <link rel="stylesheet" href="css/lunar-editorial.css" />
     <link rel="stylesheet" href="css/moon-explorer.css" />
@@ -22,22 +22,22 @@
   </head>
 
   <body>
-    <!--HERO-->
-    <section class="hero-section">
-      <div class="hero-content">
-        <p class="hero-eyebrow">In constant transition</p>
-        <h1 class="hero-heading">Lunar Cycles</h1>
-        <p class="hero-subtitle">Every night has a moon</p>
-        <a class="hero-cta" href="#moon-explorer"
-          >Explore the moon
-          <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-      <img class="hero-image" src="images/misc/hero-moon.png" alt="" />
-    </section>
-
-    <!--MOON EDITORIAL-->
     <main>
+      <!--HERO-->
+      <section class="hero-section">
+        <div class="hero-content">
+          <p class="hero-eyebrow">In constant transition</p>
+          <h1 class="hero-heading">Lunar Cycles</h1>
+          <p class="hero-subtitle">Every night has a moon</p>
+          <a class="hero-cta" href="#moon-explorer"
+            >Explore the moon
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <img class="hero-image" src="images/misc/hero-moon.png" alt="" />
+      </section>
+
+      <!--MOON EDITORIAL-->
       <section class="lunar-editorial">
         <div class="editorial-text editorial-text--first">
           <h2>An endless cycle</h2>
@@ -106,10 +106,12 @@
 
         <div class="moon-explorer-content">
           <div class="moon-display">
-            <h2 id="moon-phase" class="is-error"></h2>
-            <img id="moon-image" 
-                 alt="The Moon partially hidden behind dark clouds"
-                 src="images/misc/moon-placeholder.webp" />
+            <h2 id="moon-phase">Loading moon data...</h2>
+            <img
+              id="moon-image"
+              alt="The Moon partially hidden behind dark clouds"
+              src="images/misc/moon-placeholder.webp"
+            />
 
             <div class="moon-stats">
               <div class="moon-stat">

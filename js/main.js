@@ -1,35 +1,40 @@
-//calling the form from html
+// Moon form elements
+
 const moonForm = document.querySelector("#moon-form");
 const moonDateInput = document.querySelector("#moon-date");
+const errorMessage = document.querySelector("#moon-error");
+const todayBtn = document.querySelector("#today-button");
+
+// Moon display elements
+
+const moonImageElement = document.querySelector("#moon-image");
+const moonPhaseElement = document.querySelector("#moon-phase");
+const moonIlluminationElement = document.querySelector("#moon-illumination");
+const moonDistanceElement = document.querySelector("#moon-distance");
+const moonAgeElement = document.querySelector("#lunar-age");
+const moonDayOfCycle = document.querySelector("#day-of-cycle");
+
+// Video elements
+
+const moonVideo = document.querySelector(".moon-video");
+const videoToggle = document.querySelector("#video-toggle");
+
+// Date input with todays date
+
 const today = new Date();
 const formattedToday = today.toLocaleDateString("sv-SE");
 moonDateInput.value = formattedToday;
-const errorMessage = document.querySelector("#moon-error");
-//current moon-phase-image
-const moonImageElement = document.querySelector("#moon-image");
-//moon-phase connecting html by id
-const moonPhaseElement = document.querySelector("#moon-phase");
-//moon-illumination connecting html by id
-const moonIlluminationElement = document.querySelector("#moon-illumination");
-//distance to moon
-const moonDistanceElement = document.querySelector("#moon-distance");
-//age of moon
-const moonAgeElement = document.querySelector("#lunar-age");
-//day of cycle
-const moonDayOfCycle = document.querySelector("#day-of-cycle");
 
-console.log(formattedToday);
+// Update the API URL if a date is selected
 
 async function fetchMoon(date) {
-  console.log(date);
-
   let url = "https://www.cyclecalcs.com/v2/moon";
 
   if (date) {
     url = `https://www.cyclecalcs.com/v2/moon?at=${date}`;
   }
 
-  console.log(url);
+  // Clear previous error message
 
   errorMessage.textContent = "";
   try {
@@ -40,6 +45,9 @@ async function fetchMoon(date) {
     const moonData = await response.json();
     displayMoon(moonData);
   } catch (error) {
+
+    // Display fallback image and error message
+
     moonImageElement.src = `images/misc/moon-placeholder.webp`;
     moonImageElement.alt = `The Moon partially hidden behind dark clouds`;
     moonPhaseElement.textContent = "Whoops! The Moon got lost in the clouds";
@@ -53,60 +61,56 @@ async function fetchMoon(date) {
     console.error(error);
   }
 }
+// Display moon data
 
 function displayMoon(moonData) {
-  //prints current phase name
+  // display current phase name
   moonPhaseElement.textContent = moonData.data.phase.name;
-  //print current illumination in percent
+  // display illumination in percent
   moonIlluminationElement.textContent = `${moonData.data.phase.illumination_percent} %`;
-  //print dictance to moon in km with space between for easier reading
+  // format and display dictance to moon in km
   moonDistanceElement.textContent = `${Math.round(moonData.data.distance_km).toLocaleString("sv-SE")} km`;
-  //print moon age
+  // display lunar age
   moonAgeElement.textContent = `${moonData.data.phase.age_days} days`;
-  //show day of the cycle
+  // display day of the lunar cycle
   moonDayOfCycle.textContent = `Day ${moonData.data.phase.day_of_cycle}`;
-  //show current moon-image from folder
+  // update moon inage based an phase code
   moonImageElement.src = `images/moons/${moonData.data.phase.code}.webp`;
-  //canges the alt-text together with moon-pic
-  moonImageElement.alt = `The moon is in it's ${moonData.data.phase.name} phase`;
+  // update image alt text
+  moonImageElement.alt = `The moon is in its ${moonData.data.phase.name} phase`;
+  //remove revious error styling
   moonPhaseElement.classList.remove("is-error");
   moonImageElement.classList.remove("is-error");
-
-  console.log(moonData);
-  console.log(moonData.data.phase.name);
-  console.log(moonData.data.phase.illumination_percent);
-  console.log(moonData.data.distance_km);
-  console.log(moonData.data.phase.code);
 }
 
-fetchMoon();
+// Handle date form submission
 
-//read the value that the user choose
 moonForm.addEventListener("submit", function (event) {
   event.preventDefault();
-
-  //reads the value
+  
   const selectedDate = moonDateInput.value;
   fetchMoon(selectedDate);
-
-  console.log(selectedDate);
-  console.log("Form submited");
 });
-//slow down moon-video
-const moonVideo = document.querySelector(".moon-video");
-moonVideo.playbackRate = 0.3;
 
-const todayBtn = document.querySelector("#today-button");
+// Reset date input and fetch todays moon data
 
 todayBtn.addEventListener("click", function () {
   fetchMoon();
-  //reset the date
   moonDateInput.value = formattedToday;
-
-  console.log(todayBtn);
 });
-// pause/play button to moon video
-const videoToggle = document.querySelector("#video-toggle");
+
+// set video speed
+moonVideo.playbackRate = 0.3;
+
+// if user wants reduced motion preference
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (reducedMotion.matches === true) {
+  moonVideo.pause();
+  videoToggle.textContent = "Play";
+}
+
+// Toggle video playback
 
 videoToggle.addEventListener("click", function () {
   if (moonVideo.paused === true) {
@@ -117,3 +121,7 @@ videoToggle.addEventListener("click", function () {
     videoToggle.textContent = "Play";
   }
 });
+
+// fetch current moon data on page load
+
+fetchMoon();
