@@ -1,13 +1,13 @@
 :root {
+    /*COLORS*/
     --color-background-black: #090909;
     --color-background-night: #111215;
     --color-text-primary: #E8E5DD;
     --color-text-secondary:#A3A3A0;
     --color-graphite: #343537;
-    --error-message: #E08080;
+    --color-error: #E08080;
 
-
-
+    /*FONT SIZE*/
     --font-size-xs: 0.875rem;	    /*14px*/
     --font-size-sm: 1rem;	        /*16px*/
     --font-size-md: 1.125rem;       /*18px*/
@@ -17,15 +17,16 @@
 
     --font-size-hero: clamp(3.5rem, 8vw, 6rem);
 
-
+    /*FONT WEIGHT*/
     --font-weight-light: 300;
     --font-weight-regular: 400;
     --font-weight-medium: 500;
 
-    /* Font families */
+    /*FONT FAMILIES*/
     --font-serif: "Cormorant Garamond", serif;
     --font-sans: "IBM Plex Sans", sans-serif;
-
+    
+    /*SPACING*/
     --space-xs: 8px;
     --space-sm: 16px;
     --space-md: 24px;
