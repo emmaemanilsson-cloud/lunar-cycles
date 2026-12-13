@@ -30,7 +30,7 @@ and create a responsive and accessible user interface.
 
 - Moon data: [CycleCalcs](https://www.cyclecalcs.com/)
   
-- Moon imagery: [NASA](https://www.nasa.gov/)
+- Moon imagery: [NASA – Moon Phases](https://science.nasa.gov/moon/moon-phases/)
 
   
 
